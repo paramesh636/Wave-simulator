@@ -35,6 +35,7 @@
 		}
 
 		.sim-title {
+			font-family: monospace;
 			font-size: 1.05rem;
 			font-weight: 600;
 			letter-spacing: 0.4px;
@@ -90,7 +91,7 @@
 <body>
 
 	<header class="sim-header">
-		<div class="sim-title" id="sim-title">Gravity Simulator</div>
+		<div class="sim-title" id="sim-title">Physics Simulator</div>
 		<div class="sim-controls">
 			<label for="sim-selector">Simulator:</label>
 			<select id="sim-selector" class="sim-select">
@@ -104,13 +105,9 @@
 
 	<script>
 		const selector = document.getElementById('sim-selector');
-		const titleEl = document.getElementById('sim-title');
-
 		// Restore previous selection on reload if available
 		const savedScript = sessionStorage.getItem('activeSimScript') || 'gravity.js';
 		selector.value = savedScript;
-		titleEl.textContent = selector.options[selector.selectedIndex].text + ' Simulator';
-		document.title = titleEl.textContent;
 
 		// Load the active simulator script
 		const simScript = document.createElement('script');
